@@ -48,6 +48,8 @@ class linear_regression:
         predictions = np.vstack(predictions)
         obs = np.vstack(obs)
         self.hcst_err_var = ((predictions - obs)**2).sum(axis=0) / (self.y.shape[0] - x.shape[1] - 1)
+        # the folds above are only for the error variance, the model itself uses every sample
+        self._fit(x, y)
 
 
     def _fit(self, x, y):
