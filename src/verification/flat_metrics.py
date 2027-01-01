@@ -97,7 +97,9 @@ def brier_score(predicted, observed):
 def rank_probability_score(predicted, observed):
     if np.isnan(np.min(predicted)) or np.isnan(np.min(observed)):
         return np.asarray([np.nan])
-    return np.squeeze(np.mean(np.sum((observed-predicted)**2, axis=-1), axis=0))
+    # the categories are ordered, so the score compares cumulative probabilities
+    errors = np.cumsum(observed, axis=-1) - np.cumsum(predicted, axis=-1)
+    return np.squeeze(np.mean(np.sum(errors**2, axis=-1), axis=0))
 
 def ignorance(predicted, observed):
     """ where predicted is predicted and observed is observed """
